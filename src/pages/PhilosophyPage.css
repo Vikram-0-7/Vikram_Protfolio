@@ -1,0 +1,196 @@
+/* ═══════════════════════════════════════
+   PHILOSOPHY PAGE — simple, full-width
+═══════════════════════════════════════ */
+
+.pp-page {
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+/* Full-width container with comfortable reading padding */
+.pp-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 120px 48px 100px;
+}
+
+/* ── Back link ── */
+.pp-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text-tertiary);
+  margin-bottom: 40px;
+  transition: color var(--transition-fast);
+}
+
+.pp-back:hover {
+  color: var(--color-text-primary);
+}
+
+/* ── Hero two-column row ── */
+.pp-hero-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.pp-hero-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.pp-hero-right {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.pp-luffy {
+  width: 230px;
+  height: auto;
+  border-radius: var(--border-radius-xl);
+  object-fit: cover;
+  margin-top:70px;
+}
+
+
+
+
+
+/* ── Title ── */
+.pp-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--color-text-primary);
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+/* ── Core quote (hero line) ── */
+.pp-core {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: 48px;
+  font-style: italic;
+}
+
+/* ── Section divider ── */
+.pp-divider {
+  height: 1px;
+  background: var(--color-border-light);
+  margin: 52px 0;
+}
+
+/* ── Section heading ── */
+.pp-heading {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+
+/* ── Body paragraphs ── */
+.pp-container p {
+  font-size: 1.06rem;
+  color: var(--color-text-secondary);
+  line-height: 1.9;
+  margin-bottom: 18px;
+  max-width: 100%;
+}
+
+/* ── Inline pull quote ── */
+.pp-quote {
+  font-family: var(--font-heading);
+  font-size: 1.2rem !important;
+  font-weight: 700;
+  color: var(--color-text-primary) !important;
+  border-left: 3px solid var(--color-text-primary);
+  padding: 12px 0 12px 24px;
+  margin: 28px 0 !important;
+}
+
+/* ── Happy Living sign-off ── */
+.pp-happy-living {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 1px solid var(--color-border-light);
+  flex-wrap: wrap;
+}
+
+.pp-happy-living span:first-child {
+  font-size: 1.8rem;
+}
+
+.pp-happy-text {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+}
+
+.pp-happy-by {
+  font-size: 0.95rem;
+  color: var(--color-text-tertiary);
+  font-weight: 500;
+}
+
+/* ═══ Responsive ═══ */
+@media (max-width: 900px) {
+  .pp-luffy {
+    width: 160px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pp-container {
+    padding: 100px 20px 72px;
+  }
+
+  .pp-hero-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+
+  .pp-hero-right {
+    justify-content: flex-start;
+  }
+
+  .pp-luffy {
+    width: 140px;
+    border-radius: var(--border-radius-lg);
+  }
+
+  .pp-container p {
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+}
+
+@media (max-width: 480px) {
+  .pp-luffy {
+    width: 110px;
+  }
+
+  .pp-title {
+    font-size: 2rem;
+  }
+}
+

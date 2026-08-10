@@ -1,44 +1,76 @@
 import { useState, useEffect } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 
 const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
+  { label: "About",      id: "about" },
+  { label: "Skills",     id: "skills" },
+  { label: "Projects",   id: "projects" },
+  { label: "Experience", id: "experience" },
+  { label: "Contact",    id: "contact" },
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled]   = useState(false);
+  const [menuOpen, setMenuOpen]   = useState(false);
+  const location                  = useLocation();
+  const navigate                  = useNavigate();
+  const isPhilosophyPage          = location.pathname === "/philosophy";
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleLinkClick = () => {
+  /* Smooth-scroll to section — works regardless of router */
+  const scrollToSection = (id) => {
     setMenuOpen(false);
+    if (isPhilosophyPage) {
+      // Go home first, then scroll after the page renders
+      navigate("/");
+      setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      }, 120);
+    } else {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
     <>
       <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
         <div className="navbar-inner">
-          <a href="#about" className="navbar-logo">
+          <Link
+            to="/"
+            className="navbar-logo"
+            onClick={(e) => {
+              if (!isPhilosophyPage) {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+              setMenuOpen(false);
+            }}
+          >
             Vikram Thatikonda
-          </a>
+          </Link>
 
           <div className="navbar-links">
             {navLinks.map((link) => (
-              <a key={link.href} href={link.href}>
+              <button
+                key={link.id}
+                className="navbar-scroll-btn"
+                onClick={() => scrollToSection(link.id)}
+              >
                 {link.label}
-              </a>
+              </button>
             ))}
+            <Link
+              to="/philosophy"
+              className={`navbar-philosophy-link ${isPhilosophyPage ? "active" : ""}`}
+            >
+              Philosophy
+            </Link>
           </div>
 
           <button
@@ -55,10 +87,21 @@ export default function Navbar() {
 
       <div className={`navbar-mobile ${menuOpen ? "open" : ""}`}>
         {navLinks.map((link) => (
-          <a key={link.href} href={link.href} onClick={handleLinkClick}>
+          <button
+            key={link.id}
+            className="navbar-scroll-btn navbar-scroll-btn--mobile"
+            onClick={() => scrollToSection(link.id)}
+          >
             {link.label}
-          </a>
+          </button>
         ))}
+        <Link
+          to="/philosophy"
+          onClick={() => setMenuOpen(false)}
+          className={`navbar-philosophy-link ${isPhilosophyPage ? "active" : ""}`}
+        >
+          Philosophy
+        </Link>
       </div>
     </>
   );

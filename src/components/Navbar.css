@@ -68,6 +68,94 @@
   width: 100%;
 }
 
+/* Scroll buttons — visually identical to anchor links */
+.navbar-scroll-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+  position: relative;
+}
+
+.navbar-scroll-btn::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-text-primary);
+  transition: width var(--transition-base);
+}
+
+.navbar-scroll-btn:hover {
+  color: var(--color-text-primary);
+}
+
+.navbar-scroll-btn:hover::after {
+  width: 100%;
+}
+
+/* Mobile variant */
+.navbar-scroll-btn--mobile {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.navbar-scroll-btn--mobile::after {
+  display: none;
+}
+
+.navbar-scroll-btn--mobile:last-of-type {
+  border-bottom: none;
+}
+
+
+.navbar-philosophy-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  transition: color var(--transition-fast);
+  position: relative;
+  padding: 4px 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navbar-philosophy-link::before {
+  content: '✦';
+  font-size: 0.65rem;
+  opacity: 0.6;
+}
+
+.navbar-philosophy-link:hover {
+  /* background: var(--color-text-primary); */
+  color: var(--color-text-inverse);
+  border-color: var(--color-text-primary);
+}
+
+.navbar-philosophy-link.active {
+  /* background: var(--color-text-primary); */
+  /* color: var(--color-text-inverse); */
+  border-color: var(--color-text-primary);
+}
+
+
 .navbar-hamburger {
   display: none;
   flex-direction: column;

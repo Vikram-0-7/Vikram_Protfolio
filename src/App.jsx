@@ -1,6 +1,7 @@
+import { HashRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
+
 import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
 import Experience from "./components/Experience";
@@ -11,8 +12,9 @@ import Achievements from "./components/Achievements";
 import Education from "./components/Education";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import PhilosophyPage from "./pages/PhilosophyPage";
 
-function App() {
+function Home() {
   return (
     <div className="app">
       <Navbar />
@@ -28,6 +30,17 @@ function App() {
       <Contact />
       <Footer />
     </div>
+  );
+}
+
+function App() {
+  return (
+    <HashRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/philosophy" element={<PhilosophyPage />} />
+      </Routes>
+    </HashRouter>
   );
 }
 
