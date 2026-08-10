@@ -53,6 +53,7 @@ export default function PhilosophyPage() {
 
         <p>While searching, I kept coming across words like peace, calmness, wisdom, attachment, suffering, fear, pride, ego, doubt, and regret.</p>
 
+        <p>I realized that our greatest enemies are not outside us, but within us—fear, pride, ego, doubt, regret, and attachment. And the mind can either strengthen them or help us overcome them.</p>
         <p>I began to understand that the mind can be both our greatest friend and our greatest enemy.</p>
 
         <p>Two people can face the same problem, but one may break mentally while another remains calm. The situation may be similar, but their inner response is different. That made me ask: What is true freedom?</p>
@@ -109,7 +110,7 @@ export default function PhilosophyPage() {
 
         <p className="pp-quote">"Live in the present, aware in every moment."</p>
 
-        <p>Today, I still don't claim to know the truth. I don't have all the answers. These are simply the lessons I have learned so far. Some may change tomorrow. Some may stay with me for the rest of my life.</p>
+        <p> These are simply the lessons I have learned so far. Some may change tomorrow. Some may stay with me for the rest of my life.</p>
 
         <p>I once searched for the perfect goal, the perfect answer, and the perfect way to live. But now my goal is much simpler:</p>
 
